@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:38:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 23:01:04 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/28 18:06:03 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,15 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-/*
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
+#  define BUFFER_SIZE 1
 # endif
-*/
 
 //PROTOTYPE
 char	*get_next_line(int fd);
+//UTILS
+int		m_strlen(const char *str);
+char	*m_strdup(const char *dup);
+char	*m_strjoin(char *s1, char *s2);
 
 #endif
