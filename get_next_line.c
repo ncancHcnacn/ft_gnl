@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:43:58 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/28 23:02:38 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/28 23:45:50 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@ char	*get_next_line(int fd)
 	char	*file;
 	char	*new_line;
 
+	if (BUFFER_SIZE < 1)
+		return (NULL);
 	if (fd < 0)
 		return (NULL);
 	file = m_get_file(fd);

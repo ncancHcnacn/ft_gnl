@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 22:24:51 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/28 22:54:18 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/28 23:48:47 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,10 @@ char	*m_get_file(int fd)
 		if (x == -1)
 		{
 			if (line)
+			{
 				free(line);
+				line = NULL;
+			}
 			return (free(buffer), NULL);
 		}
 		buffer[x] = '\0';
@@ -88,6 +91,7 @@ char	*get_the_line(const char *file)
 	new_line = malloc((len + 1) * sizeof(char));
 	if (!new_line)
 		return (NULL);
+	new_line[len + 1] = '\0';
 	i = 0;
 	while (file[index])
 	{
@@ -95,7 +99,6 @@ char	*get_the_line(const char *file)
 		if (new_line[i] == '\n')
 		{
 			index++;
-			new_line[i + 1] = '\0';
 			return (new_line);
 		}
 		i++;
