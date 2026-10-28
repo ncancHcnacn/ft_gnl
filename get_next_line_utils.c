@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 22:24:51 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/28 20:38:28 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/28 22:54:18 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,16 +48,58 @@ char	*m_strjoin(char *s1, char *s2)
 		free(s1);
 	return (join);
 }
-/*
-int	main(void)
+
+char	*m_get_file(int fd)
 {
-	char	*a = m_strdup(NULL);
-	char	*b = m_strdup("World");
-	char	*test = m_strjoin(a, b);
-	printf("\n%s\n", test);
-	free(test);
-	free(a);
-	free(b);
-	return (0);
+	static char			*line = NULL;
+	char				*buffer;
+	int					x;
+
+	x = 1;
+	while (x > 0)
+	{
+		buffer = malloc((BUFFER_SIZE + 1) * sizeof(char));
+		if (!buffer)
+			return (NULL);
+		x = read(fd, buffer, BUFFER_SIZE);
+		if (x == -1)
+		{
+			if (line)
+				free(line);
+			return (free(buffer), NULL);
+		}
+		buffer[x] = '\0';
+		line = m_strjoin(line, buffer);
+		free(buffer);
+	}
+	return (line);
 }
-*/
+
+char	*get_the_line(const char *file)
+{
+	static int	index = 0;
+	char		*new_line;
+	int			i;
+	int			len;
+
+	len = 0;
+	while (file[len + index] && file[len + index] != '\n')
+		len++;
+	new_line = malloc((len + 1) * sizeof(char));
+	if (!new_line)
+		return (NULL);
+	i = 0;
+	while (file[index])
+	{
+		new_line[i] = file[index];
+		if (new_line[i] == '\n')
+		{
+			index++;
+			new_line[i + 1] = '\0';
+			return (new_line);
+		}
+		i++;
+		index++;
+	}
+	return (NULL);
+}
