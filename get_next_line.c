@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:43:58 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/29 19:53:53 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/29 21:09:50 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,34 +64,53 @@ char	*m_get_file(int fd)
 	return (file);
 }
 
+char	*m_get_line(const char *file)
+{
+	char	*line;
+	int		i;
+	int		len;
+
+	len = m_line_len_getter(file);
+	line = malloc((len + 1) * sizeof(char));
+	if (!line)
+		return (NULL);
+	line[len] = '\0';
+	i = 0;
+	while (*file && i < len)
+	{
+		line[i] = *file;
+		file++;
+		i++;
+	}
+	file++;
+	return (line);
+}
+
 char	*get_next_line(int fd)
 {
-	char	*file;
+	static char	*file[1024];
+	char		*next_line;
 
-	file = NULL;
-	if (BUFFER_SIZE < 1)
-		return (NULL);
-	if (fd < 0)
-		return (NULL);
-	file = m_get_file(fd);
-	if (!file)
-		return (NULL);
-	return (file);
+	file[fd] = m_file_getter(fd);
+	next_line = m_get_line(file[fd]);
+	free(file[fd]);
+	return (next_line);
 }
 
 int	main(void)
 {
 	int	fdA = open("test.txt", O_RDONLY);
-	int	fdB = open("test2.txt", O_RDONLY);
-
+	//int	fdB = open("test2.txt", O_RDONLY);
 	char *fileA = get_next_line(fdA);
-	char *fileB = get_next_line(fdB);
-
+	//char *fileB = get_next_line(fdB);
 	printf("%s\n", fileA);
-	printf("%s\n", fileB);
-
+	//printf("%s\n", fileB);
 	free(fileA);
-	free(fileB);
-
+	fileA = get_next_line(fdA);
+	//fileB = get_next_line(fdB);
+	printf("%s\n", fileA);
+	//printf("%s\n", fileB);
+	free(fileA);
+	//free(fileB);
 	return (0);
 }

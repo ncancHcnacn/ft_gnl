@@ -6,12 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 22:24:51 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/29 19:50:33 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/29 20:52:33 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <stdio.h>
 
 void	m_putstr(const char *str)
 {
@@ -47,35 +46,40 @@ void	m_free(void *mba, void *mbb)
 	return ;
 }
 
-/*
-char	*get_the_line(const char *file)
+char	*m_file_getter(int fd)
 {
-	static int	index = 0;
-	char		*new_line;
-	int			i;
-	int			len;
+	char	*file;
 
-	len = 0;
-	while (file[len + index] && file[len + index] != '\n')
-		len++;
-	new_line = malloc((len + 1) * sizeof(char));
-	if (!new_line)
+	if (BUFFER_SIZE < 1)
 		return (NULL);
-	new_line[len + 1] = '\0';
+	if (fd < 0 || fd >= 1024)
+		return (NULL);
+	file = m_get_file(fd);
+	if (!file)
+		return (NULL);
+	return (file);
+}
+
+int	m_line_len_getter(const char *str)
+{
+	int	i;
+
 	i = 0;
-	while (file[index])
+	if (!str)
+		return (0);
+	while (str[i])
 	{
-		new_line[i] = file[index];
-		if (new_line[i] == '\n')
-		{
-			index++;
-			return (new_line);
-		}
+		if (str[i] == '\n')
+			return (i + 1);
 		i++;
-		index++;
 	}
-	return (NULL);
+	return (0);
+}
+/*
+#include <stdio.h>
+int	main(void)
+{
+	int x = m_line_len_getter("Hello People\n");
+	printf("%d", x);
 }
 */
-
-
