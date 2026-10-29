@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:43:58 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/29 23:17:06 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/29 23:38:22 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,18 +120,12 @@ char	*get_next_line(int fd)
 	{
 		file[fd] = m_file_getter(fd);
 		if (!file[fd])
-		{
 			return (NULL);
-		}
 	}
 	next_line = m_get_line(file[fd]);
 	tmp = m_file_update(file[fd]);
 	if (!tmp)
-	{
-		free(file[fd]);
-		free(tmp);
-		return (NULL);
-	}
+		return (m_free(file[fd], tmp), NULL);
 	free(file[fd]);
 	file[fd] = tmp;
 	return (next_line);
@@ -140,18 +134,28 @@ char	*get_next_line(int fd)
 int	main(void)
 {
 	int	fdA = open("test.txt", O_RDONLY);
-	//int	fdB = open("test2.txt", O_RDONLY);
+	int	fdB = open("test2.txt", O_RDONLY);
 	char *fileA = get_next_line(fdA);
-	//char *fileB = get_next_line(fdB);
 	printf("%s\n", fileA);
-	//printf("%s\n", fileB);
 	free(fileA);
+	char *fileB = get_next_line(fdB);
+	printf("%s\n", fileB);
+	free(fileB);
+
 	fileA = get_next_line(fdA);
-	//fileB = get_next_line(fdB);
 	printf("%s\n", fileA);
-	//printf("%s\n", fileB);
 	free(fileA);
-	//free(fileB);
+	fileB = get_next_line(fdB);
+	printf("%s\n", fileB);
+	free(fileB);
+
+	fileA = get_next_line(fdA);
+	printf("%s\n", fileA);
+	free(fileA);
+	fileB = get_next_line(fdB);
+	printf("%s\n", fileB);
+	free(fileB);
+
 	return (0);
 }
 */
