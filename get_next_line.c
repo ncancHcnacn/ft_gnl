@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:43:58 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/29 22:04:08 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/29 22:56:36 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,20 +76,55 @@ char	*m_get_line(const char *file)
 		return (NULL);
 	line[len] = '\0';
 	i = 0;
-	while (*file && i < len)
-		line[i++] = *(file++);
-	file++;
+	while (file[i] && i < len)
+	{
+		line[i] = file[i];
+		i++;
+	}
 	return (line);
+}
+
+char	*m_file_update(const char *file)
+{
+	char	*updated_file;
+	int		len;
+	int		i;
+	int		file_index;
+
+	while (file[len] != '\0')
+		len++;
+	updated_file = malloc((len + 1) * sizeof(char));
+	if (!updated_file)
+		return (NULL);
+	i = 0;
+	file_index = m_line_len_getter(file);
+	while (file[file_index] && file[i] != '\0')
+	{
+		updated_file[i] = file[file_index + i];
+		i++;
+	}
+	updated_file[i] = '\0';
+	return (updated_file);
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*file[1024];
 	char		*next_line;
+	char		*tmp;
 
-	file[fd] = m_file_getter(fd);
+	if (!file[fd])
+	{
+		file[fd] = m_file_getter(fd);
+		if (!file[fd])
+		{
+			return (NULL);
+		}
+	}
 	next_line = m_get_line(file[fd]);
+	tmp = m_file_update(file[fd]);
 	free(file[fd]);
+	file[fd] = tmp;
 	return (next_line);
 }
 
