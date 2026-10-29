@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:43:58 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/29 22:56:36 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/29 23:17:06 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ char	*m_file_update(const char *file)
 	int		i;
 	int		file_index;
 
+	len = 0;
 	while (file[len] != '\0')
 		len++;
 	updated_file = malloc((len + 1) * sizeof(char));
@@ -98,7 +99,9 @@ char	*m_file_update(const char *file)
 		return (NULL);
 	i = 0;
 	file_index = m_line_len_getter(file);
-	while (file[file_index] && file[i] != '\0')
+	if (file_index == 0)
+		return (NULL);
+	while (file[file_index + i] && file[i] != '\0')
 	{
 		updated_file[i] = file[file_index + i];
 		i++;
@@ -123,11 +126,17 @@ char	*get_next_line(int fd)
 	}
 	next_line = m_get_line(file[fd]);
 	tmp = m_file_update(file[fd]);
+	if (!tmp)
+	{
+		free(file[fd]);
+		free(tmp);
+		return (NULL);
+	}
 	free(file[fd]);
 	file[fd] = tmp;
 	return (next_line);
 }
-
+/*
 int	main(void)
 {
 	int	fdA = open("test.txt", O_RDONLY);
@@ -145,3 +154,4 @@ int	main(void)
 	//free(fileB);
 	return (0);
 }
+*/
