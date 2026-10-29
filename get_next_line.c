@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:43:58 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/29 21:09:50 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/29 22:04:08 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,11 +77,7 @@ char	*m_get_line(const char *file)
 	line[len] = '\0';
 	i = 0;
 	while (*file && i < len)
-	{
-		line[i] = *file;
-		file++;
-		i++;
-	}
+		line[i++] = *(file++);
 	file++;
 	return (line);
 }
