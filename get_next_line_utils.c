@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 22:24:51 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/29 23:31:26 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/30 00:19:05 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int	m_line_len_getter(const char *str)
 	int	i;
 
 	i = 0;
-	if (!str)
+	if (!str && !*str)
 		return (0);
 	while (str[i])
 	{

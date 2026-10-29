@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 21:43:58 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/29 23:38:22 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/30 00:23:08 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,8 @@ char	*m_get_line(const char *file)
 	int		len;
 
 	len = m_line_len_getter(file);
+	if (len == 0)
+		return (NULL);
 	line = malloc((len + 1) * sizeof(char));
 	if (!line)
 		return (NULL);
@@ -94,13 +96,15 @@ char	*m_file_update(const char *file)
 	len = 0;
 	while (file[len] != '\0')
 		len++;
+	if (len == 0)
+		return (NULL);
 	updated_file = malloc((len + 1) * sizeof(char));
 	if (!updated_file)
 		return (NULL);
 	i = 0;
 	file_index = m_line_len_getter(file);
 	if (file_index == 0)
-		return (NULL);
+		return (m_free((void*)file, updated_file), NULL);
 	while (file[file_index + i] && file[i] != '\0')
 	{
 		updated_file[i] = file[file_index + i];
