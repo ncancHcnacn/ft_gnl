@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 01:16:11 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/31 02:50:31 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/31 03:04:10 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define GET_NEXT_LINE_H
 
 //INCLUDES
-# include <stdlib.h>
 # include <unistd.h>
 # include <stdlib.h>
 # include <fcntl.h>

@@ -6,12 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:10:18 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/31 02:54:33 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/31 03:03:41 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <stdio.h>
 
 char	*m_file_reader(int fd, char *file)
 {
@@ -74,13 +73,12 @@ char	*m_file_updater(const char *file)
 	i++;
 	updated_file = malloc((m_strlen(file + i) + 1) * sizeof(char));
 	if (!updated_file)
-		return (free((char*)file), free(updated_file), NULL);
+		return (free((char *)file), free(updated_file), NULL);
 	j = 0;
 	while (file[i])
 		updated_file[j++] = file[i++];
 	updated_file[j] = '\0';
-	return (free((char*)file), updated_file);
-
+	return (free((char *)file), updated_file);
 }
 
 char	*get_next_line(int fd)

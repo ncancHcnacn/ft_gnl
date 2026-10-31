@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:00:26 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/31 02:53:01 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/31 02:57:00 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ char	*m_strjoin(const char *s1, const char *s2)
 
 	join = malloc((m_strlen(s1) + m_strlen(s2) + 1) * sizeof(char));
 	if (!join)
-		return (free((char*)s1), free((char*)s2), NULL);
+		return (free((char *)s1), free((char *)s2), NULL);
 	join[m_strlen(s1) + m_strlen(s2)] = '\0';
 	i = 0;
 	while (s1 && s1[i])
@@ -58,8 +58,8 @@ char	*m_strjoin(const char *s1, const char *s2)
 	while (s2 && s2[j])
 		join[i++] = s2[j++];
 	if (s1)
-		free((char*)s1);
+		free((char *)s1);
 	if (s2)
-		free((char*)s2);
+		free((char *)s2);
 	return (join);
 }

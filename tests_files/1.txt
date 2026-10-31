@@ -1,6 +1,0 @@
-Bonjour, je m'appelle Nicolas.
-J'ai 24 ans.
-Je vais bien, pour l'instant.
-Je ne sais pas trop quoi ecrire comme tests.
-Bref, on se retrouve sur le 2.txt.
-Bisous.
