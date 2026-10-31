@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 01:16:11 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/31 01:55:11 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/31 02:50:31 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,5 @@ char	*m_file_updater(const char *file);
 int		m_strlen(const char *str);
 char	*m_strchr(const char *str, int c);
 char	*m_strjoin(const char *s1, const char *s2);
-void	m_free(void *mba, void *mbb);
 
 #endif

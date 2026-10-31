@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:10:18 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/31 02:41:37 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/31 02:47:33 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,12 +54,9 @@ char	*m_line_getter(const char *file)
 	if (!next_line)
 		return (NULL);
 	next_line[len] = '\0';
-	i = 0;
-	while (file[i] && i < len)
-	{
+	i = -1;
+	while (file[++i] && i < len)
 		next_line[i] = file[i];
-		i++;
-	}
 	return (next_line);
 }
 
@@ -80,14 +77,9 @@ char	*m_file_updater(const char *file)
 		return (free((char*)file), free(updated_file), NULL);
 	j = 0;
 	while (file[i])
-	{
-		updated_file[j] = file[i];
-		i++;
-		j++;
-	}
+		updated_file[j++] = file[i++];
 	updated_file[j] = '\0';
-	free((char*)file);
-	return (updated_file);
+	return (free((char*)file), updated_file);
 
 }
 
@@ -96,9 +88,7 @@ char	*get_next_line(int fd)
 	static char	*file[FD_MAX];
 	char		*next_line;
 
-	if (BUFFER_SIZE < 1)
-		return (NULL);
-	if (fd < 0 || fd >= FD_MAX)  //JE PEUX JOIN LES DEUX CONDITIONS
+	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE < 1)
 		return (NULL);
 	file[fd] = m_file_reader(fd, file[fd]);
 	if (!file[fd])
@@ -110,7 +100,7 @@ char	*get_next_line(int fd)
 /*
 int	main(void)
 {
-	int	fd1 = open("tests_files/8.txt", O_RDONLY);
+	int	fd1 = open("tests_files/1.txt", O_RDONLY);
 	char	*line = get_next_line(fd1);
 
 	printf("%s", line);
