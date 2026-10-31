@@ -5,161 +5,122 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/27 21:43:58 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/30 00:23:08 by ncanchel         ###   ########.fr       */
+/*   Created: 2026/10/30 18:10:18 by ncanchel          #+#    #+#             */
+/*   Updated: 2026/10/31 02:41:37 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
-#include <fcntl.h>
 #include <stdio.h>
 
-char	*m_strjoin(char *s1, char *s2)
+char	*m_file_reader(int fd, char *file)
 {
-	char	*join;
-	int		i;
-	int		j;
-
-	join = malloc((m_strlen(s1) + m_strlen(s2) + 1) * sizeof(char));
-	if (!join)
-		return (m_free(join, NULL), NULL);
-	join[m_strlen(s1) + m_strlen(s2)] = '\0';
-	i = 0;
-	while (s1 && s1[i])
-	{
-		join[i] = s1[i];
-		i++;
-	}
-	j = 0;
-	while (s2 && s2[j])
-		join[i++] = s2[j++];
-	if (s1)
-		m_free(s1, NULL);
-	return (join);
-}
-
-char	*m_get_file(int fd)
-{
-	char	*file;
 	char	*buffer;
 	int		x;
 
 	x = 1;
-	file = NULL;
-	while (x > 0)
+	while (!m_strchr(file, '\n') && x > 0)
 	{
 		buffer = malloc((BUFFER_SIZE + 1) * sizeof(char));
 		if (!buffer)
-			return (NULL);
+			return (free(file), NULL);
 		x = read(fd, buffer, BUFFER_SIZE);
 		if (x == -1)
-			return (m_free(file, buffer), NULL);
+			return (free(buffer), free(file), NULL);
 		buffer[x] = '\0';
 		file = m_strjoin(file, buffer);
 		if (!file)
-			return (NULL);
-		free(buffer);
+			return (free(buffer), NULL);
 	}
 	return (file);
 }
 
-char	*m_get_line(const char *file)
+char	*m_line_getter(const char *file)
 {
-	char	*line;
-	int		i;
-	int		len;
-
-	len = m_line_len_getter(file);
-	if (len == 0)
-		return (NULL);
-	line = malloc((len + 1) * sizeof(char));
-	if (!line)
-		return (NULL);
-	line[len] = '\0';
-	i = 0;
-	while (file[i] && i < len)
-	{
-		line[i] = file[i];
-		i++;
-	}
-	return (line);
-}
-
-char	*m_file_update(const char *file)
-{
-	char	*updated_file;
+	char	*next_line;
 	int		len;
 	int		i;
-	int		file_index;
 
 	len = 0;
-	while (file[len] != '\0')
+	if (!file)
+		return (NULL);
+	while (file[len] && file[len] != '\n')
+		len++;
+	if (file[len] == '\n')
 		len++;
 	if (len == 0)
 		return (NULL);
-	updated_file = malloc((len + 1) * sizeof(char));
-	if (!updated_file)
+	next_line = malloc((len + 1) * sizeof(char));
+	if (!next_line)
 		return (NULL);
+	next_line[len] = '\0';
 	i = 0;
-	file_index = m_line_len_getter(file);
-	if (file_index == 0)
-		return (m_free((void*)file, updated_file), NULL);
-	while (file[file_index + i] && file[i] != '\0')
+	while (file[i] && i < len)
 	{
-		updated_file[i] = file[file_index + i];
+		next_line[i] = file[i];
 		i++;
 	}
-	updated_file[i] = '\0';
+	return (next_line);
+}
+
+char	*m_file_updater(const char *file)
+{
+	char	*updated_file;
+	int		i;
+	int		j;
+
+	i = 0;
+	while (file[i] && file[i] != '\n')
+		i++;
+	if (file[i] == '\0')
+		return (free((char *)file), NULL);
+	i++;
+	updated_file = malloc((m_strlen(file + i) + 1) * sizeof(char));
+	if (!updated_file)
+		return (free((char*)file), free(updated_file), NULL);
+	j = 0;
+	while (file[i])
+	{
+		updated_file[j] = file[i];
+		i++;
+		j++;
+	}
+	updated_file[j] = '\0';
+	free((char*)file);
 	return (updated_file);
+
 }
 
 char	*get_next_line(int fd)
 {
-	static char	*file[1024];
+	static char	*file[FD_MAX];
 	char		*next_line;
-	char		*tmp;
 
+	if (BUFFER_SIZE < 1)
+		return (NULL);
+	if (fd < 0 || fd >= FD_MAX)  //JE PEUX JOIN LES DEUX CONDITIONS
+		return (NULL);
+	file[fd] = m_file_reader(fd, file[fd]);
 	if (!file[fd])
-	{
-		file[fd] = m_file_getter(fd);
-		if (!file[fd])
-			return (NULL);
-	}
-	next_line = m_get_line(file[fd]);
-	tmp = m_file_update(file[fd]);
-	if (!tmp)
-		return (m_free(file[fd], tmp), NULL);
-	free(file[fd]);
-	file[fd] = tmp;
+		return (NULL);
+	next_line = m_line_getter(file[fd]);
+	file[fd] = m_file_updater(file[fd]);
 	return (next_line);
 }
 /*
 int	main(void)
 {
-	int	fdA = open("test.txt", O_RDONLY);
-	int	fdB = open("test2.txt", O_RDONLY);
-	char *fileA = get_next_line(fdA);
-	printf("%s\n", fileA);
-	free(fileA);
-	char *fileB = get_next_line(fdB);
-	printf("%s\n", fileB);
-	free(fileB);
+	int	fd1 = open("tests_files/8.txt", O_RDONLY);
+	char	*line = get_next_line(fd1);
 
-	fileA = get_next_line(fdA);
-	printf("%s\n", fileA);
-	free(fileA);
-	fileB = get_next_line(fdB);
-	printf("%s\n", fileB);
-	free(fileB);
-
-	fileA = get_next_line(fdA);
-	printf("%s\n", fileA);
-	free(fileA);
-	fileB = get_next_line(fdB);
-	printf("%s\n", fileB);
-	free(fileB);
-
+	printf("%s", line);
+	free(line);
+	while (line != NULL)
+	{
+		line = get_next_line(fd1);
+		printf("%s", line);
+		free(line);
+	}
 	return (0);
 }
 */

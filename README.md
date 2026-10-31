@@ -1,4 +1,4 @@
-This project has been created as part of the 42 curriculum by ncanchel.
+*This project has been created as part of the 42 curriculum by ncanchel.*
 
 # get_next_line
 
