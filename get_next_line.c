@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:10:18 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/31 02:47:33 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/31 02:54:33 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ char	*m_file_reader(int fd, char *file)
 		buffer[x] = '\0';
 		file = m_strjoin(file, buffer);
 		if (!file)
-			return (free(buffer), NULL);
+			return (NULL);
 	}
 	return (file);
 }
