@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:10:18 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/31 03:03:41 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/02 13:03:14 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,9 +96,10 @@ char	*get_next_line(int fd)
 	return (next_line);
 }
 /*
+#include <stdio.h>
 int	main(void)
 {
-	int	fd1 = open("tests_files/1.txt", O_RDONLY);
+	int	fd1 = open("../../tests_files/1.txt", O_RDONLY);
 	char	*line = get_next_line(fd1);
 
 	printf("%s", line);
